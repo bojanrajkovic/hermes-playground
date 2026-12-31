@@ -10,8 +10,8 @@ export class UnknownShipmentError extends Error {
 }
 
 export class InvalidTransitionError extends Error {
-  constructor(from: ShipmentStatus, to: ShipmentStatus) {
-    super(`cannot move shipment from ${from} to ${to}`);
+  constructor(public readonly from: ShipmentStatus, public readonly to: ShipmentStatus) {
+    super(`a ${from} shipment cannot become ${to}`);
     this.name = "InvalidTransitionError";
   }
 }
